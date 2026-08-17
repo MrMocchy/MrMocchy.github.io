@@ -2,7 +2,7 @@
 # Tailscale
 
 [SSH](./ssh.md)をインターネット越しに接続するために、TailscaleというVPNを使用した。
-友人の勧めでこれを使い始めたが、別の友人にが使っているCloudflareも気になっている。
+友人の勧めでこれを使い始めたが、別の友人が使っているCloudflareも気になっている。
 
 ## Install
 
@@ -56,6 +56,29 @@ tailscale status
 
 Termius というSSHアプリで出先からスマホで自宅PCに入れる。
 iPhoneではサイズ的に操作性が××だが、画面キーボードはちゃんと工夫されていると感じた。
+
+## Troubleshooting
+
+突然繋がらなくなることがある。
+```
+> tailscale status
+# Health check:
+#     - Tailscale is starting. Please wait.
+
+unexpected state: NoState
+```
+`down`＆`up`やサービスの再起動でも治らない。
+[Issue#15524 に対するコメント](https://github.com/tailscale/tailscale/issues/15524#issuecomment-3733254825)に従うと
+```cmd
+> tailscale up --unattended
+Error: changing settings via 'tailscale up' requires mentioning all
+non-default flags. To proceed, either re-run your command with --reset or
+use the command below to explicitly mention the current value of
+all non-default settings:
+
+        tailscale up --unattended --advertise-routes=192.168.100.0/24
+```
+と表示されるので、またこれに従うと治った。
 
 ## Remote Desktop
 
